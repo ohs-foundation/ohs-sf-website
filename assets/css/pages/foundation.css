@@ -129,6 +129,10 @@
 }
 
 /* Governance */
+#governance {
+  scroll-margin-top: 72px;
+}
+
 .gov-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -138,6 +142,16 @@
 
 .gov-card .icon-chip {
   margin-bottom: 18px;
+}
+
+.gov-card .gov-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
 }
 
 .gov-card h3 {

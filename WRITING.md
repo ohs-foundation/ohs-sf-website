@@ -197,7 +197,7 @@ Elsewhere:
 | `hero` | Top heading and intro |
 | `mission` | "The charter · North star" box |
 | `charter` | Heading and intro; `commitments` (the numbered cards, numbered automatically 01, 02, … in list order); `boundary` (the "no complete products" box) |
-| `governance` | Heading and intro; `cards`; `docsButton` (the label of the governance docs button; its link is `@governanceDocs`) |
+| `governance` | Heading and intro; `cards` (`icon`, `color`, optional `meta`, `title`, `text`); `docsButton` (the label of the governance docs button; its link is `@governanceDocs`) |
 | `model` | "Why this model": heading and `items` |
 | `membership` | A short section pointing to the Members page, where the membership options now are: `label`, `heading`, `lead` and `buttons`. Old links to `/foundation.html#membership` are sent on to `/members.html#membership`. |
 
@@ -477,7 +477,7 @@ Ask the organisation for their dark-background ("reversed" or "white") logo. Whe
 
 ### Membership options
 
-The prices and benefits are in `content/members.md` → `membership`: `groups` holds the options, each group with a `label` (e.g. "Standard tiers · Linux Foundation model") and `tiers` (`name`, `meta` for the price line, `text`). `docs` is the governance docs box; `joinButton` and `contactButton` are the button labels.
+The prices and benefits are in `content/members.md` → `membership`: `groups` holds the options, each group with a `label` (e.g. "Standard tiers · Linux Foundation model") and `tiers` (`name`, `meta` for the price line, `text`). `feeSchedule` holds the 6-band General fee table (`columns`, `rows`, `footnotes`); `generalBenefits` holds the 2-column General perks block; `foundingWindow` holds the 3-card Founding Member Window strip. `docs` is the governance docs box (with optional `note` below `text`); `joinButton`, `contactButton`, and optional `contactNote` set the CTAs.
 
 **Example: add a membership option.** Copy a tier under the right group and edit it:
 

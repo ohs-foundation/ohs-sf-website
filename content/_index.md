@@ -90,8 +90,8 @@ cta:
   label: The ask
   heading: Help us build the future of global digital health.
   lead: >-
-    We're recruiting founding members ahead of our official launch. Take a seat at the table shaping
-    the charter, budget and direction.
+    We're recruiting founding members ahead of our official launch at WHA '27. Take a seat at the
+    table shaping the charter, budget and direction.
   buttons:
     - { label: Become a founding member, url: /members.html#membership, style: light }
     - { label: Join the community, url: /community.html, style: on-dark }

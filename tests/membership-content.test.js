@@ -55,17 +55,27 @@ function findHugoBinary() {
   return null;
 }
 
-test('members.md membership section preserves approved tiers, copy guardrails, and CTAs', () => {
+test('members.md membership section preserves approved tiers, 6-band schedule, guardrails, and CTAs', () => {
   const content = readRepoFile('content/members.md');
+  const normalized = content.replace(/\s+/g, ' ');
   const expectedTiers = [
     'name: Premier',
     'name: General',
     'name: Associate',
     'name: Implementer',
-    'name: Sponsorships & grants',
+    'name: Qualified Grantors & sponsorships',
   ];
   for (const tier of expectedTiers) {
     assert.ok(content.includes(tier), `Expected ${tier} in content/members.md`);
+  }
+
+  for (const bandAmount of [
+    '$60,000 / yr', '$50,000 / yr', '$45,000 / yr', '$35,000 / yr', '$25,000 / yr', '$10,000 / yr',
+    '$40,000 / yr', '$35,000 / yr', '$30,000 / yr', '$20,000 / yr', '$15,000 / yr', '$5,000 / yr',
+    '$0 LF Associate', '$300,000 aggregate', 'under 10 consolidated employees',
+    '1 elected non-voting Governing Board Observer seat', 'up to 2', "WHA '27",
+  ]) {
+    assert.ok(normalized.includes(bandAmount), `Expected "${bandAmount}" in content/members.md`);
   }
 
   assert.ok(content.includes('joinButton: Join now'), 'Expected joinButton: Join now');
@@ -75,6 +85,8 @@ test('members.md membership section preserves approved tiers, copy guardrails, a
     'name: Gold',
     'name: Inclusive',
     'up to three total',
+    'up to three',
+    '3 General seats',
     'stand for election to the Governing Board (one seat available)',
     'LMIC for-profits under 100 employees',
     'foundations work',
@@ -82,6 +94,32 @@ test('members.md membership section preserves approved tiers, copy guardrails, a
   for (const snippet of retiredSnippets) {
     assert.ok(!content.includes(snippet), `Unexpected stale snippet "${snippet}" in content/members.md`);
   }
+});
+
+test('foundation.md governance section reflects 4-part structure and approved Charter scope', () => {
+  const content = readRepoFile('content/foundation.md');
+  for (const expected of [
+    'title: Governing Board',
+    'title: Technical Advisory Council (TAC)',
+    'title: Project TSCs & Open Working Groups',
+    'title: External Advisory Council (EAC)',
+    'up to 16 seats',
+    'Up to 14 voting seats',
+    'WHO and Implementer Observer seats',
+    'practitioner certifications',
+  ]) {
+    assert.ok(content.includes(expected), `Expected "${expected}" in content/foundation.md`);
+  }
+});
+
+test('netlify.toml includes /members and /membership-deck redirects', () => {
+  const toml = readRepoFile('netlify.toml');
+  assert.ok(toml.includes('from = "/members"'), 'Expected /members redirect in netlify.toml');
+  assert.ok(toml.includes('from = "/membership-deck"'), 'Expected /membership-deck redirect in netlify.toml');
+  assert.ok(
+    toml.includes('to = "https://ohs-decks.netlify.app/decks/membership-deck/#slide=1"'),
+    'Expected membership deck target URL in netlify.toml',
+  );
 });
 
 test('data/members.yaml and data/members_demo.yaml share the same tier IDs', () => {
@@ -102,7 +140,7 @@ test('data/members.yaml and data/members_demo.yaml share the same tier IDs', () 
   }
 });
 
-test('Hugo renders members.html with all membership tiers and both CTAs intact', (t) => {
+test('Hugo renders foundation.html and members.html with 4-part governance, 6-band fee table, and CTAs', (t) => {
   const hugoBin = findHugoBinary();
   if (!hugoBin) {
     t.skip('hugo binary not installed in this environment');
@@ -115,14 +153,29 @@ test('Hugo renders members.html with all membership tiers and both CTAs intact',
       cwd: ROOT,
       stdio: 'pipe',
     });
+    const foundationHtml = fs.readFileSync(path.join(outDir, 'foundation.html'), 'utf8');
+    for (const pattern of [
+      /<h3>Governing Board<\/h3>/,
+      /<h3>Technical Advisory Council \(TAC\)<\/h3>/,
+      /<h3>Project TSCs (?:&|&amp;) Open Working Groups<\/h3>/,
+      /<h3>External Advisory Council \(EAC\)<\/h3>/,
+    ]) {
+      assert.match(foundationHtml, pattern, `Expected ${pattern} in foundation.html`);
+    }
+
     const html = fs.readFileSync(path.join(outDir, 'members.html'), 'utf8');
 
     for (const heading of ['Premier', 'General', 'Associate', 'Implementer']) {
       assert.ok(html.includes(`<h3>${heading}</h3>`), `Expected rendered <h3>${heading}</h3>`);
     }
-    assert.match(html, /<h3>Sponsorships (?:&|&amp;) grants<\/h3>/, 'Expected rendered Sponsorships & grants heading');
+    assert.match(html, /<h3>Qualified Grantors (?:&|&amp;) sponsorships<\/h3>/, 'Expected rendered Qualified Grantors & sponsorships heading');
     assert.ok(!html.includes('<h3>Gold</h3>'), 'Stale <h3>Gold</h3> rendered in members.html');
     assert.ok(!html.includes('<h3>Inclusive</h3>'), 'Stale <h3>Inclusive</h3> rendered in members.html');
+
+    for (const feeCell of ['$60,000 / yr', '$50,000 / yr', '$45,000 / yr', '$35,000 / yr', '$25,000 / yr', '$10,000 / yr', '$40,000 / yr', '$5,000 / yr']) {
+      assert.ok(html.includes(feeCell), `Expected fee cell "${feeCell}" in members.html`);
+    }
+    assert.ok(html.includes('Join the founding cohort.'), 'Expected Founding member window heading in members.html');
 
     assert.match(html, /href="?https:\/\/enrollment\.lfx\.linuxfoundation\.org\/\?project=open-health-stack-foundation"?[^>]*>Join now\b/);
     assert.match(html, /href="?mailto:membership@ohs\.foundation"?[^>]*>Get in touch<\/a>/);

@@ -69,8 +69,9 @@
       </div>
       <div class="gov-grid">
         {{- range $i, $c := .cards }}
-        <div class="gov-card card reveal d{{ add $i 1 }}">
+        <div class="gov-card card reveal d{{ add (div $i 2) 1 }}">
           {{ partial "chip.html" (dict "icon" .icon "color" .color) }}
+          {{- with .meta }}<p class="gov-meta">{{ . }}</p>{{- end }}
           <h3>{{ .title }}</h3>
           <p>{{ .text | markdownify }}</p>
         </div>
