@@ -118,13 +118,27 @@ test('foundation.md governance section reflects 4-part structure and approved Ch
   );
 });
 
-test('netlify.toml keeps /members redirect without PIN-gated deck redirect', () => {
+test('netlify.toml routes /members and un-PIN-gated /membership-deck locally', () => {
   const toml = readRepoFile('netlify.toml');
   assert.ok(toml.includes('from = "/members"'), 'Expected /members redirect in netlify.toml');
+  assert.ok(toml.includes('from = "/membership-deck"'), 'Expected /membership-deck redirect in netlify.toml');
+  assert.ok(toml.includes('to = "/decks/membership-deck/"'), 'Expected /membership-deck to route to local /decks/membership-deck/');
   assert.ok(
     !toml.includes('ohs-decks.netlify.app'),
     'Expected no redirect to PIN-gated ohs-decks.netlify.app in netlify.toml',
   );
+});
+
+test('static public membership deck is un-PIN-gated and cleaned', () => {
+  const deckPath = path.join(ROOT, 'static/decks/membership-deck/index.html');
+  assert.ok(fs.existsSync(deckPath), 'Expected static/decks/membership-deck/index.html to exist');
+  const deckHtml = fs.readFileSync(deckPath, 'utf8');
+  for (const required of ['Membership Value Proposition', 'With Advisory Support', 'btn-public-print']) {
+    assert.ok(deckHtml.includes(required), `Expected "${required}" in public membership deck`);
+  }
+  for (const forbidden of ['ohs-decks.netlify.app', 'pin-gate', 'OHS_DECK', 'noindex, nofollow', '[Finalizing two premier members]']) {
+    assert.ok(!deckHtml.includes(forbidden), `Did not expect "${forbidden}" in public membership deck`);
+  }
 });
 
 test('data/members.yaml and data/members_demo.yaml share the same tier IDs', () => {
@@ -195,6 +209,10 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
     }
     assert.ok(html.includes('Join the founding cohort.'), 'Expected Founding member window heading in members.html');
 
+    const deckOutPath = path.join(outDir, 'decks', 'membership-deck', 'index.html');
+    assert.ok(fs.existsSync(deckOutPath), 'Expected Hugo build to copy /decks/membership-deck/index.html');
+
+    assert.match(html, /href="?\/decks\/membership-deck\/"?[^>]*>View Deck\b/);
     assert.match(html, /href="?https:\/\/enrollment\.lfx\.linuxfoundation\.org\/\?project=open-health-stack-foundation"?[^>]*>Join now\b/);
     assert.match(html, /href="?mailto:membership@ohs\.foundation"?[^>]*>Get in touch<\/a>/);
   } finally {
