@@ -50,9 +50,7 @@ membership:
   lead: >-
     Founding member onboarding is open ahead of our official launch at the World Health Assembly
     in May 2027 (WHA '27). Founding members receive early recognition across ohs.foundation, launch
-    press, and our WHA '27 convening — and help shape Foundation policies, the 2027 operating
-    budget, inaugural governance seats, and initial Working Group priorities. Contributing code is
-    always free.
+    press, and our WHA '27 convening. 
   # The membership options as described on this page (prices and benefits).
   # (The logos above are grouped separately, by the tiers in data/members.yaml.)
   groups:
