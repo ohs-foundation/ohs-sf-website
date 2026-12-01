@@ -45,11 +45,12 @@ bands:
     tiers: [advisory_support]
 
 membership:
-  label: Membership
-  heading: Take a seat at the table.
+  label: Founding member window · Ahead of WHA '27 launch
+  heading: Join the founding cohort.
   lead: >-
-    Help shape the charter, budget, and direction while sustaining shared open-source infrastructure
-    for global digital health. Contributing code is always free.
+    Founding member onboarding is open ahead of our official launch at the World Health Assembly
+    in May 2027 (WHA '27), with bi-annual in-person Governing Board meetings at WHA and GDHF.
+    Contributing code is always free.
   # The membership options as described on this page (prices and benefits).
   # (The logos above are grouped separately, by the tiers in data/members.yaml.)
   groups:
@@ -133,11 +134,6 @@ membership:
         **Always open:** Contributing code, Project TSC participation, and open Working Group
         participation remain 100% free for everyone.
   foundingWindow:
-    label: Founding member window · Ahead of WHA '27 launch
-    heading: Join the founding cohort.
-    lead: >-
-      Founding member onboarding is open ahead of our official launch at the World Health Assembly
-      in May 2027 (WHA '27), with bi-annual in-person Governing Board meetings at WHA and GDHF.
     items:
       - title: Founding-member recognition
         text: Early brand recognition on ohs.foundation, in launch press, and at the WHA '27 launch convening.

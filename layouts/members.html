@@ -68,11 +68,13 @@
       <!-- FOUNDING MEMBER WINDOW & PRIMARY CTAS -->
       {{- with .foundingWindow }}
       <div class="founding-block reveal">
+        {{- if or .label .heading .lead }}
         <div class="subsection-head">
-          <span class="eyebrow bare">{{ .label }}</span>
-          <h3>{{ .heading }}</h3>
+          {{- with .label }}<span class="eyebrow bare">{{ . }}</span>{{- end }}
+          {{- with .heading }}<h3>{{ . }}</h3>{{- end }}
           {{- with .lead }}<p class="lead-sm">{{ . | markdownify }}</p>{{- end }}
         </div>
+        {{- end }}
         <div class="founding-grid">
           {{- range $i, $item := .items }}
           <div class="founding-card card">

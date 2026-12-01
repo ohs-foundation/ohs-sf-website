@@ -222,6 +222,7 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
       assert.ok(html.includes(feeCell), `Expected fee cell "${feeCell}" in members.html`);
     }
     assert.ok(html.includes('Join the founding cohort.'), 'Expected Founding member window heading in members.html');
+    assert.ok(!html.includes('Take a seat at the table.'), 'Did not expect superseded Take a seat heading in members.html');
 
     const deckOutPath = path.join(outDir, 'decks', 'membership-deck', 'index.html');
     assert.ok(fs.existsSync(deckOutPath), 'Expected Hugo build to copy /decks/membership-deck/index.html');

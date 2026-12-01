@@ -477,7 +477,7 @@ Ask the organisation for their dark-background ("reversed" or "white") logo. Whe
 
 ### Membership options
 
-The options, CTAs, and fee schedule are in `content/members.md` → `membership`: `foundingWindow` (3-card Founding Member Window strip paired with `joinButton` and `contactButton`), optional `docs` callout card (`title`, `text`, optional `note`, `url`, `button`, linking e.g. to `/decks/membership-deck/`, with `/membership-deck` redirecting there via `netlify.toml` from `static/decks/membership-deck/index.html`), `groups` (`label`, optional `columns` e.g. `3` or `2`, and `tiers` with `name`, optional `color` pillar accent, `price`, `meta`, `summary`, `bullets`), `feeSchedule` (6-band General fee table `columns`, `rows`, `footnotes`), and optional `contactNote`.
+The section header (`label`, `heading`, `lead` — currently the WHA '27 Founding Member Window & cohort intro), `foundingWindow.items` (3-card strip paired with `joinButton` and `contactButton`), optional `docs` callout card (`title`, `text`, optional `note`, `url`, `button`, linking e.g. to `/decks/membership-deck/`, with `/membership-deck` redirecting there via `netlify.toml` from `static/decks/membership-deck/index.html`), `groups` (`label`, optional `columns` e.g. `3` or `2`, and `tiers` with `name`, optional `color` pillar accent, `price`, `meta`, `summary`, `bullets`), `feeSchedule` (6-band General fee table `columns`, `rows`, `footnotes`), and optional `contactNote` live in `content/members.md` → `membership`.
 
 **Example: add a membership option.** Copy a tier under the right group and edit it:
 
