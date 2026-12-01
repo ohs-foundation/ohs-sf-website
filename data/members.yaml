@@ -50,24 +50,20 @@ members:
     tier: premier_strategic
     url: https://www.google.com
     logo: google.svg
-    pending: true
   - name: Anthropic
     tier: premier_strategic
     url: https://www.anthropic.com
     logo: anthropic.svg
     logoDark: dark/anthropic.svg
-    pending: true
   - name: Endless Health
     tier: premier_strategic
     url: https://endlessglobal.com
     logo: endless-health.png
     logoDark: dark/endless-health.png   # official
-    pending: true
   - name: World Health Organization
     tier: premier_strategic
     url: https://www.who.int
     logo: who.svg
-    pending: true
 
   # General & associate members
   - name: IntelliSOFT Consulting
@@ -75,19 +71,20 @@ members:
     url: https://intellisoftkenya.com
     logo: intellisoft-consulting.png
     logoDark: dark/intellisoft-consulting.png
-    pending: true
+  - name: Nawi
+    tier: supporters
+    url: https://nawi.ke
+    logo: nawi.svg  
   - name: Clinton Health Access Initiative
     tier: general_associate
     url: https://www.clintonhealthaccess.org
     logo: chai.svg
     logoDark: dark/chai.svg
-    pending: true
   - name: Johns Hopkins University
     tier: general_associate
     url: https://www.jhu.edu
     logo: johns-hopkins-university.svg
     logoDark: dark/johns-hopkins-university.svg
-    pending: true
 
   # Supporting organisations
   - name: AeHIN
@@ -139,11 +136,6 @@ members:
     url: https://www.microsoft.com
     logo: microsoft.svg
     logoDark: dark/microsoft.svg
-    pending: true
-  - name: Nawi
-    tier: supporters
-    url: https://nawi.ke
-    logo: nawi.svg
   - name: OpenMRS
     tier: supporters
     url: https://openmrs.org
@@ -157,7 +149,7 @@ members:
   - name: Recode Labs
     tier: supporters
     url: https://www.recodelabs.org
-    logo: recode-labs.svg               # supplied by Recode Labs (background removed, cropped)
+    logo: recode-labs.svg               
     logoDark: dark/recode-labs.svg
   - name: SUMMIT Institute for Development
     tier: supporters
@@ -186,10 +178,9 @@ members:
     url: https://www.worldbank.org
     logo: world-bank-group.svg
     logoDark: dark/world-bank-group.svg
-    pending: true
-  - name: UNICEF Innovation
-    tier: advisory_support
-    url: https://www.unicef.org/innovation
-    logo: unicef-innovation.png
-    logoDark: dark/unicef-innovation.png   # official
-    pending: true
+  #- name: UNICEF Innovation
+  #  tier: advisory_support
+  #  url: https://www.unicef.org/innovation
+  #  logo: unicef-innovation.png
+  #  logoDark: dark/unicef-innovation.png   # official
+  #  pending: true
