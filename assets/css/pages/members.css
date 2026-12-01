@@ -317,6 +317,23 @@
   line-height: 1.5;
 }
 
+.fee-footnotes a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.fee-footnotes a:hover {
+  text-decoration: underline;
+}
+
+.fee-benefits-row {
+  margin-top: 16px;
+}
+
+.fee-benefits-link {
+  font-size: 0.92rem;
+}
+
 .membership-cta {
   margin-top: 24px;
   display: flex;

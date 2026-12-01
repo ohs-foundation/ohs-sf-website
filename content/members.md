@@ -133,6 +133,9 @@ membership:
       - >-
         **Always open:** Contributing code, Project TSC participation, and open Working Group
         participation remain 100% free for everyone.
+    benefitsLink:
+      label: View Linux Foundation member benefits (PDF)
+      url: "@lfMemberBenefits"
   docs:
     title: Membership Value Proposition Deck
     text: >-

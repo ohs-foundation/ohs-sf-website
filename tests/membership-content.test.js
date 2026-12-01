@@ -158,6 +158,17 @@ test('static public membership deck is un-PIN-gated and cleaned', () => {
   }
 });
 
+test('data/pillars.yaml names the three pillars FHIR Foundations, OHS Player, and AI Commons', () => {
+  const pillarsYaml = readRepoFile('data/pillars.yaml');
+  for (const name of ['name: FHIR Foundations', 'name: OHS Player', 'name: AI Commons']) {
+    assert.ok(pillarsYaml.includes(name), `Expected ${name} in data/pillars.yaml`);
+  }
+  assert.ok(
+    !pillarsYaml.includes('Reference Toolkit'),
+    'Did not expect retired pillar name Reference Toolkit in data/pillars.yaml',
+  );
+});
+
 test('data/members.yaml and data/members_demo.yaml share the same tier IDs', () => {
   const expectedTierIds = ['premier_strategic', 'general_associate', 'supporters', 'advisory_support'];
 
@@ -258,6 +269,26 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
     assert.match(html, /href="?https:\/\/enrollment\.lfx\.linuxfoundation\.org\/\?project=open-health-stack-foundation"?[^>]*>Join now\b/);
     assert.match(html, /href="?mailto:membership@ohs\.foundation"?[^>]*>Get in touch<\/a>/);
     assert.match(html, /href="?#membership-options"?[^>]*>View options\b/);
+
+    const feeSectionMatch = html.match(/id="?fee-schedule"?[\s\S]*$/);
+    assert.ok(feeSectionMatch, 'Expected #fee-schedule section in members.html');
+    assert.match(
+      feeSectionMatch[0],
+      /href="?https:\/\/www\.linuxfoundation\.org\/hubfs\/lf_member_benefits_091624a\.pdf\?hsLang=en"?[^>]*>View Linux Foundation member benefits \(PDF\)/,
+      'Expected LF member benefits PDF link inside #fee-schedule in members.html',
+    );
+
+    const homeHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+    for (const pillarHeading of ['FHIR Foundations', 'OHS Player', 'AI Commons']) {
+      assert.ok(homeHtml.includes(`<h3>${pillarHeading}</h3>`), `Expected <h3>${pillarHeading}</h3> in index.html`);
+    }
+    for (const pillarTag of ['Pillar 01 · Active', 'Pillar 02 · Active', 'Pillar 03 · Launching']) {
+      assert.ok(homeHtml.includes(pillarTag), `Expected "${pillarTag}" in index.html`);
+    }
+    assert.ok(
+      !homeHtml.includes('Reference Toolkit'),
+      'Did not expect retired pillar name Reference Toolkit in index.html',
+    );
   } finally {
     fs.rmSync(outDir, { recursive: true, force: true });
   }

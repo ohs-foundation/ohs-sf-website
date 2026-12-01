@@ -50,11 +50,9 @@ diagram:
 
 pillars:
   label: Three pillars
-  heading: One foundation, three pillars of work.
+  heading: One foundation, three pillars.
   lead: >-
-    An umbrella structure that maintains the building blocks developers rely on today, opens the
-    fastest path to building a next-gen digital health solution, and creates a neutral space for
-    what comes next.
+    Core FHIR libraries, a composable runtime, and shared AI building blocks — built in the open.
   button: Explore all projects
 
 why:

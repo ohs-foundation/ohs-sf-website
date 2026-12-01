@@ -158,6 +158,11 @@
           {{- end }}
         </div>
         {{- end }}
+        {{- with .benefitsLink }}
+        <div class="fee-benefits-row">
+          <a href="{{ partial "url.html" .url }}" target="_blank" rel="noopener" class="textlink fee-benefits-link">{{ .label }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        </div>
+        {{- end }}
       </div>
       {{- end }}
 
