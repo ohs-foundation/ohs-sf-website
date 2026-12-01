@@ -94,6 +94,7 @@ test('members.md membership section preserves approved tiers, 6-band schedule, g
   for (const snippet of retiredSnippets) {
     assert.ok(!content.includes(snippet), `Unexpected stale snippet "${snippet}" in content/members.md`);
   }
+  assert.ok(!content.includes('generalBenefits:'), 'Expected generalBenefits section to be removed from content/members.md');
 });
 
 test('foundation.md governance section reflects 4-part structure and approved Charter scope', () => {
@@ -224,6 +225,28 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
 
     const deckOutPath = path.join(outDir, 'decks', 'membership-deck', 'index.html');
     assert.ok(fs.existsSync(deckOutPath), 'Expected Hugo build to copy /decks/membership-deck/index.html');
+
+    assert.ok(!html.includes('General member benefits'), 'Did not expect removed General member benefits heading in members.html');
+    assert.ok(!html.includes('benefits-block'), 'Did not expect removed benefits-block in members.html');
+    assert.strictEqual(
+      (html.match(/class="?tier-bullets"?/g) || []).length,
+      5,
+      'Expected all 5 membership tier cards to render bullet lists in members.html',
+    );
+
+    const sectionOrder = [
+      /class="?founding-block\b/,
+      /class="?membership-cta\b/,
+      /class="?gov-docs-callout\b/,
+      /class="?tier-list"?/,
+      /id="?fee-schedule"?/,
+    ];
+    let lastIdx = -1;
+    for (const marker of sectionOrder) {
+      const m = html.slice(lastIdx + 1).match(marker);
+      assert.ok(m, `Expected ${marker} after index ${lastIdx} in members.html`);
+      lastIdx += 1 + m.index;
+    }
 
     assert.match(html, /href="?\/decks\/membership-deck\/"?[^>]*>View Deck\b/);
     assert.match(html, /href="?https:\/\/enrollment\.lfx\.linuxfoundation\.org\/\?project=open-health-stack-foundation"?[^>]*>Join now\b/);

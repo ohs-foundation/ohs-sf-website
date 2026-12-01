@@ -477,16 +477,18 @@ Ask the organisation for their dark-background ("reversed" or "white") logo. Whe
 
 ### Membership options
 
-The prices and benefits are in `content/members.md` → `membership`: `groups` holds the options, each group with a `label` (e.g. "Standard tiers · Linux Foundation model") and `tiers` (`name`, `meta` for the price line, `text`). `feeSchedule` holds the 6-band General fee table (`columns`, `rows`, `footnotes`); `generalBenefits` holds the 2-column General perks block; `foundingWindow` holds the 3-card Founding Member Window strip. Optional `docs` renders a callout card (`title`, `text`, optional `note`, `url`, `button`, linking e.g. to `/decks/membership-deck/`, with `/membership-deck` redirecting there via `netlify.toml` from `static/decks/membership-deck/index.html`); `joinButton`, `contactButton`, and optional `contactNote` set the CTAs.
+The options, CTAs, and fee schedule are in `content/members.md` → `membership`: `foundingWindow` (3-card Founding Member Window strip paired with `joinButton` and `contactButton`), optional `docs` callout card (`title`, `text`, optional `note`, `url`, `button`, linking e.g. to `/decks/membership-deck/`, with `/membership-deck` redirecting there via `netlify.toml` from `static/decks/membership-deck/index.html`), `groups` (`label`, optional `columns` e.g. `3` or `2`, and `tiers` with `name`, optional `color` pillar accent, `price`, `meta`, `summary`, `bullets`), `feeSchedule` (6-band General fee table `columns`, `rows`, `footnotes`), and optional `contactNote`.
 
 **Example: add a membership option.** Copy a tier under the right group and edit it:
 
 ```yaml
         - name: Supporter
-          meta: $2k / year · individuals and small teams
-          text: >-
-            For people who want to back the mission. Includes the supporter newsletter and an
-            invitation to the annual community summit.
+          color: toolkit
+          price: $2k / year
+          meta: Individuals and small teams
+          summary: For builders who want to back the mission.
+          bullets:
+            - "**Community:** Supporter newsletter and community summit invitation."
 ```
 
 The membership options (prices and benefits) are separate from the tiers in `data/members.yaml`, which only group the logos. Keep the two consistent when tiers change.

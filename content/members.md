@@ -54,53 +54,58 @@ membership:
   # (The logos above are grouped separately, by the tiers in data/members.yaml.)
   groups:
     - label: Standard tiers · Linux Foundation model
+      columns: 3
       tiers:
         - name: Premier
-          meta: $100k / year · 3-year baseline (Board exception to min 1 year)
-          text: >-
-            For anchor funders and strategic technology partners. Includes an appointed Governing
-            Board seat (within an 8-seat Premier and Qualified Grantor cap), a voting Technical
-            Advisory Council (TAC) seat, Working Group and committee leadership, Linux Foundation
-            Silver benefits, founding-member recognition, and upfront grant compatibility. The
-            Governing Board (with LF concurrence) may approve a shorter initial term (minimum 1
-            year) in exceptional cases.
+          color: ai
+          price: $100k / year
+          meta: 3-year baseline (min 1 yr Board exception)
+          summary: For anchor funders and strategic technology partners.
+          bullets:
+            - "**Board & TAC seats:** Appointed Governing Board seat (within the 8-seat cap) and voting TAC seat."
+            - "**Leadership & visibility:** Working Group and committee leadership with founding-member recognition."
+            - "**LF benefits:** Full Linux Foundation Silver membership perks included."
+            - "**Flexible structure:** Upfront grant compatible; Governing Board (with LF concurrence) may approve a 1-year minimum term."
         - name: General
-          meta: 6-band sliding scale · $10k–$60k / yr ($5k–$40k OHS-SF w/ $0 LF Associate)
-          text: >-
-            For digital health builders, implementers, and NGOs. Annual fees scale across six
-            consolidated headcount bands (see schedule below); approved non-profits, academic
-            institutions, and public-sector entities may pair with **$0 LF Associate** and pay only
-            the OHS-SF General fee. Includes **member-elected Governing Board representation** (1
-            seat per 5 General members, up to 2), **TAC Observer access**, Working Group Chair and
-            Co-Chair eligibility, and annual leadership and technical access.
+          color: core
+          price: $10k–$60k / year
+          meta: 6-band scale · $5k–$40k OHS-SF rate
+          summary: For digital health builders, implementers, and NGOs.
+          bullets:
+            - "**Sliding-scale dues:** Annual fees scale across 6 consolidated headcount bands ([see schedule below](#fee-schedule))."
+            - "**Non-profit & public rate:** Approved non-profits, academia, and public entities pair with **$0 LF Associate** and pay only the OHS-SF fee."
+            - "**Governance voice:** Member-elected Governing Board representation (1 seat per 5 General members, **up to 2**), TAC Observer access, and Working Group Chair/Co-Chair eligibility."
+            - "**Leadership & LF perks:** Annual leadership and technical access, plus Linux Foundation Silver perks for commercial members."
         - name: Associate
-          meta: $0 / year · non-profit, academic, multilateral & government entities
-          text: >-
-            Reserved at no cost for approved non-profits, academic and research institutions,
-            multilaterals, and government entities (including Ministries of Health). Includes open
-            Working Groups, monthly community calls, Discord channels, website recognition, and up
-            to two Board-invited Designated Associate voting seats (1-year term, up to 3 consecutive
-            years; employees, officers, directors, and designated secretariat leads are eligible).
+          color: toolkit
+          price: $0 / year
+          meta: Non-profit, academic, multilateral & government
+          summary: No-cost participation for mission-aligned public and research institutions.
+          bullets:
+            - "**Eligible entities:** Approved non-profits, academic and research institutions, multilaterals, and Ministries of Health."
+            - "**Community access:** Open Working Groups, monthly community calls, Discord channels, and website recognition."
+            - "**Designated Board seats:** Up to 2 Board-invited voting seats (1-year term, up to 3 consecutive years; employees, officers, directors, and secretariat leads eligible)."
     - label: Additional pathways · OHS-SF
+      columns: 2
       tiers:
         - name: Implementer
-          meta: $0 / year · Board-approved pre-revenue startups (<10 staff)
-          text: >-
-            Strictly for commercial, pre-revenue builders with **under 10 consolidated employees**
-            actively building on OHS, subject to Governing Board approval (exempt from paid LF
-            Silver corporate dues while pre-revenue; not a blanket regional fee waiver). Includes
-            website recognition, open Working Group access, and **1 elected non-voting Governing
-            Board Observer seat**, with annual review and graduation to General membership once
-            revenue-generating.
+          color: toolkit
+          price: $0 / year
+          meta: Board-approved pre-revenue startups (<10 staff)
+          summary: For early-stage commercial builders actively shipping on OHS.
+          bullets:
+            - "**Eligibility:** Strictly commercial, pre-revenue builders with **under 10 consolidated employees** (Board-approved; exempt from paid LF Silver dues while pre-revenue)."
+            - "**Governance & access:** **1 elected non-voting Governing Board Observer seat**, open Working Groups, and website recognition."
+            - "**Graduation path:** Annual review with graduation to General membership once revenue-generating."
         - name: Qualified Grantors & sponsorships
-          meta: Min $300k aggregate (up to 3 yrs) · Custom targeted sponsorships
-          text: >-
-            Qualifying strategic grants of **at least $300,000 aggregate** (e.g., $100k/year over 3
-            years via the Linux Foundation, LF Charities, or LF Europe) confer **full Premier
-            governance parity** for up to 3 years — an appointed Governing Board seat (within the
-            8-seat cap), voting TAC seat, and Committee participation. Ring-fenced **Targeted
-            Project Sponsorships** (such as AI Commons evals or regional training) are also welcome
-            and do not confer an additional Governing Board seat.
+          color: ai
+          price: Min $300k aggregate
+          meta: Up to 3 years · Custom targeted sponsorships
+          summary: Strategic philanthropy and ring-fenced project funding.
+          bullets:
+            - "**Premier parity:** Strategic grants of **at least $300,000 aggregate** (e.g., $100k/year over 3 years via LF, LF Charities, or LF Europe) grant full Premier governance parity."
+            - "**Governance seats:** Appointed Governing Board seat (within the 8-seat cap), voting TAC seat, and Committee participation for up to 3 years."
+            - "**Targeted Sponsorships:** Ring-fenced funding (such as AI Commons evals or regional training) is welcome without conferring an additional Board seat."
   feeSchedule:
     label: General tier · Annual fee schedule
     heading: Sliding scale by organization size.
@@ -127,28 +132,6 @@ membership:
       - >-
         **Always open:** Contributing code, Project TSC participation, and open Working Group
         participation remain 100% free for everyone.
-  generalBenefits:
-    label: General member benefits
-    heading: Governance voice plus Linux Foundation perks.
-    columns:
-      - title: OHS-SF governance, 1:1s & deep dives
-        color: core
-        items:
-          - Elect up to 2 shared Governing Board seats (1 per 5 members) and observe the TAC
-          - Chair or Co-Chair Foundation Working Groups and Committees
-          - Annual strategy roundtable with Governing Board representatives
-          - Bi-annual 45-minute 1:1 consultations with OHS-SF executive and technical leads
-          - Two 60-minute tailored deep dives per year plus training and certification discounts
-      - title: Linux Foundation Silver perks (commercial)
-        color: ai
-        items:
-          - 10 annual LF training and certification coupons plus LFX Mentorship access
-          - Free TODO Group (OSPO) and SPDX membership plus LF Legal Summit access
-          - 1 LF Member Summit invite, 20% off LF & AAIF events, and 1 Linux.com feature article/yr
-          - Optional $0 LF Associate pairing for eligible non-profits and public entities
-        link:
-          label: View all Linux Foundation benefits
-          url: https://www.linuxfoundation.org/join/benefits
   foundingWindow:
     label: Founding member window · Ahead of WHA '27 launch
     heading: Join the founding cohort.

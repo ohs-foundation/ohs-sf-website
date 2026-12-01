@@ -29,9 +29,8 @@
 }
 
 .tier-list {
-  margin-top: 36px;
-  max-width: 880px;
-  margin-inline: auto;
+  margin: 56px auto 0;
+  max-width: 1080px;
 }
 
 .tier-grouplabel {
@@ -47,42 +46,133 @@
   margin-top: 0;
 }
 
-.tier-row {
+.tier-grid {
   display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 36px;
-  padding: 26px 0;
-  border-top: 1px solid var(--line);
-  align-items: baseline;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 14px;
 }
 
-.tier-row h3 {
-  font-size: 1.1rem;
+.tier-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tier-card {
+  padding: 26px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tier-card.accent-ai {
+  border-top: 3px solid var(--ai);
+}
+
+.tier-card.accent-core {
+  border-top: 3px solid var(--core);
+}
+
+.tier-card.accent-toolkit {
+  border-top: 3px solid var(--toolkit);
+}
+
+.tier-card-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tier-card h3 {
+  font-size: 1.18rem;
   margin: 0;
 }
 
-.tier-row .tier-meta {
-  margin-top: 6px;
-  font-size: 0.84rem;
-  color: var(--ink-soft);
+.tier-price {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
 }
 
-.tier-row-body p {
-  margin: 0;
+.tier-card .tier-meta {
+  margin-top: 5px;
+  font-size: 0.82rem;
   color: var(--ink-soft);
-  font-size: 0.96rem;
-  max-width: 58ch;
-  text-wrap: pretty;
+  line-height: 1.4;
+}
+
+.tier-summary {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.48;
+}
+
+.tier-bullets {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.tier-bullets li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
+
+.tier-bullets li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tier-bullets li a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.tier-bullets li a:hover {
+  text-decoration: underline;
+}
+
+.tier-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tier-card.accent-ai .tier-bullets li::before {
+  background: var(--ai);
+}
+
+.tier-card.accent-core .tier-bullets li::before {
+  background: var(--core);
+}
+
+.tier-card.accent-toolkit .tier-bullets li::before {
+  background: var(--toolkit);
 }
 
 .gov-docs-callout {
-  margin-top: 40px;
+  margin: 28px auto 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  max-width: 880px;
-  margin-inline: auto;
+  max-width: 1080px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -110,7 +200,7 @@
   margin: 4px 0 0;
   color: var(--ink-soft);
   font-size: 0.94rem;
-  max-width: 52ch;
+  max-width: 56ch;
 }
 
 .gov-docs-left .gov-docs-note {
@@ -119,11 +209,14 @@
   color: var(--accent);
 }
 
-/* Subsection header shared by fee schedule, General benefits, and founding window */
-.fee-schedule,
-.benefits-block,
+/* Subsection header shared by founding window and fee schedule */
 .founding-block {
-  max-width: 880px;
+  max-width: 1080px;
+  margin: 38px auto 0;
+}
+
+.fee-schedule {
+  max-width: 1080px;
   margin: 56px auto 0;
 }
 
@@ -225,74 +318,6 @@
   line-height: 1.5;
 }
 
-/* General member benefits (2-column) */
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 22px;
-}
-
-.benefits-card {
-  padding: 26px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.benefits-card.accent-core {
-  border-top: 3px solid var(--core);
-}
-
-.benefits-card.accent-ai {
-  border-top: 3px solid var(--ai);
-}
-
-.benefits-card h4 {
-  font-size: 1.08rem;
-}
-
-.benefits-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-
-.benefits-list li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 0.93rem;
-  color: var(--ink-soft);
-  line-height: 1.48;
-}
-
-.benefits-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.56em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.benefits-card.accent-core .benefits-list li::before {
-  background: var(--core);
-}
-
-.benefits-card.accent-ai .benefits-list li::before {
-  background: var(--ai);
-}
-
-.benefits-card .textlink {
-  margin-top: auto;
-  padding-top: 4px;
-  font-size: 0.92rem;
-}
-
 /* Founding member window (3-column) */
 .founding-grid {
   display: grid;
@@ -325,7 +350,7 @@
 }
 
 .membership-cta {
-  margin-top: 44px;
+  margin-top: 28px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -333,7 +358,7 @@
 }
 
 .membership-cta-note {
-  margin-top: 16px;
+  margin-top: 24px;
   text-align: center;
   font-size: 0.9rem;
   color: var(--ink-soft);
@@ -346,6 +371,12 @@
 
 .membership-cta-note a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 1020px) {
+  .tier-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
@@ -362,11 +393,7 @@
 }
 
 @media (max-width: 860px) {
-  .tier-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .benefits-grid,
+  .tier-grid,
   .founding-grid {
     grid-template-columns: 1fr;
   }
