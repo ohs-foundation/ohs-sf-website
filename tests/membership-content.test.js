@@ -105,20 +105,25 @@ test('foundation.md governance section reflects 4-part structure and approved Ch
     'title: External Advisory Council (EAC)',
     'up to 16 seats',
     'Up to 14 voting seats',
-    'WHO and Implementer Observer seats',
+    'WHO and an elected Implementer seat',
+    'bullets:',
     'practitioner certifications',
   ]) {
     assert.ok(content.includes(expected), `Expected "${expected}" in content/foundation.md`);
   }
+  assert.ok(!content.includes('docsButton:'), 'Expected docsButton to be removed from content/foundation.md');
+  assert.ok(
+    !readRepoFile('hugo.yaml').includes('governanceDocs:'),
+    'Expected governanceDocs participation agreement PDF link to be removed from hugo.yaml',
+  );
 });
 
-test('netlify.toml includes /members and /membership-deck redirects', () => {
+test('netlify.toml keeps /members redirect without PIN-gated deck redirect', () => {
   const toml = readRepoFile('netlify.toml');
   assert.ok(toml.includes('from = "/members"'), 'Expected /members redirect in netlify.toml');
-  assert.ok(toml.includes('from = "/membership-deck"'), 'Expected /membership-deck redirect in netlify.toml');
   assert.ok(
-    toml.includes('to = "https://ohs-decks.netlify.app/decks/membership-deck/#slide=1"'),
-    'Expected membership deck target URL in netlify.toml',
+    !toml.includes('ohs-decks.netlify.app'),
+    'Expected no redirect to PIN-gated ohs-decks.netlify.app in netlify.toml',
   );
 });
 
@@ -162,8 +167,21 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
     ]) {
       assert.match(foundationHtml, pattern, `Expected ${pattern} in foundation.html`);
     }
+    assert.strictEqual(
+      (foundationHtml.match(/class="?gov-list"?/g) || []).length,
+      4,
+      'Expected all 4 governance cards to render bullet lists in foundation.html',
+    );
+    assert.ok(
+      !foundationHtml.includes('open-health-stack-foundation.pdf'),
+      'Did not expect participation agreement PDF link in foundation.html',
+    );
 
     const html = fs.readFileSync(path.join(outDir, 'members.html'), 'utf8');
+    assert.ok(
+      !html.includes('open-health-stack-foundation.pdf'),
+      'Did not expect participation agreement PDF link in members.html',
+    );
 
     for (const heading of ['Premier', 'General', 'Associate', 'Implementer']) {
       assert.ok(html.includes(`<h3>${heading}</h3>`), `Expected rendered <h3>${heading}</h3>`);

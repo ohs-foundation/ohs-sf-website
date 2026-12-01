@@ -162,20 +162,11 @@ membership:
         text: Help shape Foundation policies, the 2027 operating budget, and initial Working Group plans.
       - title: Inaugural governance seats
         text: Take the first seats on the Governing Board, TAC, External Advisory Council, and Working Groups.
-  docs:
-    title: Foundation Governance & Charter
-    text: >-
-      Read the official Linux Foundation agreement defining membership rights, board composition,
-      and Foundation bylaws.
-    note: >-
-      Amended Charter and 6-band Exhibit C fee schedule approved by the Governing Board in November
-      2026; updated Linux Foundation PDF publishing shortly.
-    button: View Governance Docs
   # "Join now" goes to the LFX enrollment link and "Get in touch" emails the
   # membership address — both set in hugo.yaml (params.links / params.contact).
   joinButton: Join now
   contactButton: Get in touch
   contactNote: >-
-    Prefer a 30-minute 1:1 intro on tier fit and Working Groups? Email
-    [membership@ohs.foundation](mailto:membership@ohs.foundation).
+    Questions on tier fit, Working Groups, or the Foundation Charter and participation agreement?
+    Email [membership@ohs.foundation](mailto:membership@ohs.foundation).
 ---

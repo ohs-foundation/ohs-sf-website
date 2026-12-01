@@ -34,12 +34,6 @@
   to = "/members.html"
   status = 200
 
-# Membership proposal deck (PIN-gated on Netlify).
-[[redirects]]
-  from = "/membership-deck"
-  to = "https://ohs-decks.netlify.app/decks/membership-deck/#slide=1"
-  status = 302
-
 # The blog index lives at /blog.html; send /blog/ there too.
 [[redirects]]
   from = "/blog/"

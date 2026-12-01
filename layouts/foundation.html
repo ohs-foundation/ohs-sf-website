@@ -69,19 +69,21 @@
       </div>
       <div class="gov-grid">
         {{- range $i, $c := .cards }}
-        <div class="gov-card card reveal d{{ add (div $i 2) 1 }}">
+        <div class="gov-card card{{ with .color }} accent-{{ . }}{{ end }} reveal d{{ add (div $i 2) 1 }}">
           {{ partial "chip.html" (dict "icon" .icon "color" .color) }}
           {{- with .meta }}<p class="gov-meta">{{ . }}</p>{{- end }}
           <h3>{{ .title }}</h3>
-          <p>{{ .text | markdownify }}</p>
+          {{- with .text }}<p>{{ . | markdownify }}</p>{{- end }}
+          {{- with .bullets }}
+          <ul class="gov-list">
+            {{- range . }}
+            <li>{{ . | markdownify }}</li>
+            {{- end }}
+          </ul>
+          {{- end }}
         </div>
         {{- end }}
       </div>
-      {{- with .docsButton }}
-      <div class="gov-cta reveal d3" style="margin-top: 36px; display: flex; justify-content: center;">
-        <a href="{{ site.Params.links.governanceDocs }}" target="_blank" rel="noopener" class="btn btn-ghost">{{ . }} {{ partial "icon.html" "arrow-ext-16" }}</a>
-      </div>
-      {{- end }}
     </div>
   </section>
   {{- end }}

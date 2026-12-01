@@ -164,6 +164,50 @@
   font-size: 0.94rem;
 }
 
+.gov-card .gov-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.gov-card .gov-list li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.gov-card .gov-list li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.gov-card .gov-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gov-card.accent-ai .gov-list li::before {
+  background: var(--ai);
+}
+
+.gov-card.accent-core .gov-list li::before {
+  background: var(--core);
+}
+
+.gov-card.accent-toolkit .gov-list li::before {
+  background: var(--toolkit);
+}
+
 /* Why model */
 .model-grid {
   display: grid;

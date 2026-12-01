@@ -57,46 +57,43 @@ charter:
 governance:
   label: Governance
   heading: Four-part governance. Balanced voices.
-  lead: >-
-    Clear roles across fiduciary, technical, project, and advisory bodies keep funding,
-    maintainers, and country voices in balance.
+  lead: Clear roles across fiduciary, technical, project, and advisory bodies.
   cards:
     - icon: balance
       color: ai
       meta: Fiduciary stewardship · up to 16 seats
       title: Governing Board
-      text: >-
-        Approves the charter, policies, and annual budget. Up to 14 voting seats — Premier &
-        Qualified Grantors (capped at 8), Google, up to 2 elected General representatives, up to 2
-        Board-invited Associate network representatives (3-year cap, officers and directors
-        eligible), and the elected TAC Chair — plus non-voting WHO and Implementer Observer seats.
+      text: Approves the charter, policies, and annual budget.
+      bullets:
+        - "**Up to 14 voting seats:** Premier & Qualified Grantors (max 8), Google, General (up to 2), Associate networks (up to 2), and the TAC Chair."
+        - "**Non-voting observers:** WHO and an elected Implementer seat."
+        - "**Associate seats:** Board-invited (3-year cap); officers and directors eligible."
     - icon: layers
       color: core
       meta: Cross-pillar technical vision
       title: Technical Advisory Council (TAC)
-      text: >-
-        Coordinates technical vision and architecture across FHIR Foundations, Reference Toolkit,
-        and AI Commons, and recommends engineering and budget priorities. Includes one voting
-        representative per Project TSC, Premier Members, and Qualified Grantors, with WHO
-        participation and General Member observer access.
+      text: Aligns architecture across all three pillars and advises on budget priorities.
+      bullets:
+        - "**Voting members:** 1 seat per Project TSC, Premier Member, and Qualified Grantor."
+        - "**Broader input:** WHO participation and General Member observer access."
+        - "**Board link:** Elects the TAC Chair to a voting Governing Board seat."
     - icon: code
       color: toolkit
-      meta: Maintainer-led · 100% free participation
+      meta: Maintainer-led · 100% free
       title: Project TSCs & Open Working Groups
-      text: >-
-        Maintainer-led Technical Steering Committees govern day-to-day code, security, roadmaps,
-        and releases — 100% free and open to any contributor. Open Working Groups (AI Evals,
-        Capacity Building, Blueprints & Playbooks) are open to all, with Chair and Co-Chair roles
-        led by Premier, Qualified Grantor, and General members.
+      text: Drives day-to-day code, releases, and shared community work.
+      bullets:
+        - "**Project TSCs:** Maintainers own code, security, roadmaps, and releases — free and open to all."
+        - "**Open Working Groups:** AI Evals, Capacity Building, and Blueprints & Playbooks — open to all."
+        - "**WG leadership:** Chaired and co-chaired by Premier, Qualified Grantor, and General members."
     - icon: users
-      meta: Sovereign & global health input · $0 barrier
+      meta: Global health & country input · $0 barrier
       title: External Advisory Council (EAC)
-      text: >-
-        Advises the Governing Board on global health, country, and sovereign priorities at a $0 fee
-        barrier (no Foundation membership required) — bringing together multilateral agencies
-        (including World Bank Group and UNICEF), Ministries of Health, NGOs, and standards bodies.
-  # The link is the governance docs URL in hugo.yaml (params.links.governanceDocs).
-  docsButton: View Governance Docs
+      text: Advises the Board on country, sovereign, and global health priorities.
+      bullets:
+        - "**Open access:** $0 fee barrier; no Foundation membership required."
+        - "**Participants:** Multilateral agencies (World Bank Group, UNICEF), Ministries of Health, NGOs, and standards bodies."
+        - "**Focus:** Grounds foundation roadmaps in national and ecosystem needs."
 
 model:
   label: Why this model

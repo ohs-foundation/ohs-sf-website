@@ -167,18 +167,20 @@
       </div>
       {{- end }}
 
-      <!-- GOVERNANCE DOCS CALLOUT -->
       {{- with .docs }}
+      {{- $docs := . }}
       <div class="gov-docs-callout reveal">
         <div class="gov-docs-left">
           {{ partial "chip.html" (dict "icon" "document" "color" "core") }}
           <div>
-            <h3>{{ .title }}</h3>
-            <p>{{ .text | markdownify }}</p>
-            {{- with .note }}<p class="gov-docs-note">{{ . | markdownify }}</p>{{- end }}
+            <h3>{{ $docs.title }}</h3>
+            <p>{{ $docs.text | markdownify }}</p>
+            {{- with $docs.note }}<p class="gov-docs-note">{{ . | markdownify }}</p>{{- end }}
           </div>
         </div>
-        <a href="{{ site.Params.links.governanceDocs }}" target="_blank" rel="noopener" class="btn btn-ghost" style="white-space:nowrap">{{ .button }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        {{- with $docs.url }}
+        <a href="{{ partial "url.html" . }}" target="_blank" rel="noopener" class="btn btn-ghost" style="white-space:nowrap">{{ $docs.button | default "Open" }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        {{- end }}
       </div>
       {{- end }}
 

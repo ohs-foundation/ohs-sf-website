@@ -104,7 +104,7 @@ Anywhere a URL goes (`url:` fields, menu items, links in Markdown) you can use:
 | `/projects.html`, `/members.html#membership` | a page on this site, or a section of it |
 | `#events` | a section of the same page |
 | `https://…` | another website |
-| `@discord`, `@calendar`, `@github`, `@governanceDocs`, `@lfxEnrollment`, `@linuxFoundation`, `@netlify` | the shared links set in `hugo.yaml` → `params.links` |
+| `@discord`, `@calendar`, `@github`, `@lfxEnrollment`, `@linuxFoundation`, `@netlify` | the shared links set in `hugo.yaml` → `params.links` |
 | `@email:general`, `@email:membership`, `@email:proposals` | an email to the addresses in `hugo.yaml` → `params.contact` |
 
 With shared links, a change (say, a new Discord invite) is made once in `hugo.yaml` and every page follows. Add your own under `params.links` and use them as `@name`.
@@ -153,7 +153,7 @@ All in **`hugo.yaml`**:
 | **Footer** text | `params:` → `footer:` (`about`, `copyright`, `hostedBy`, `poweredBy`) |
 | **Footer** columns and links | Column headings: `params:` → `footer:` → `columns:`. Links: `menus:` → `footerFoundation`, `footerProjects`, `footerCommunity`. The Projects column lists the pillars from `data/pillars.yaml` first. |
 | **"Page not found"** page | `params:` → `notFound:` |
-| **Shared links** (Discord, calendar, GitHub, LinkedIn, governance docs, LFX enrolment…) | `params:` → `links:` |
+| **Shared links** (Discord, calendar, GitHub, LinkedIn, LFX enrolment…) | `params:` → `links:` |
 | **Contact emails** | `params:` → `contact:` |
 | **Newsletter and working-group sign-up forms** | `params:` → `emailOctopus:`. These are the EmailOctopus form IDs; the form fields, consent text and thank-you messages are edited in EmailOctopus. |
 | **Site name** read out by screen readers for the logo in the header and footer (the logo itself is a picture, see below) | `params:` → `brand:` |
@@ -197,7 +197,7 @@ Elsewhere:
 | `hero` | Top heading and intro |
 | `mission` | "The charter · North star" box |
 | `charter` | Heading and intro; `commitments` (the numbered cards, numbered automatically 01, 02, … in list order); `boundary` (the "no complete products" box) |
-| `governance` | Heading and intro; `cards` (`icon`, `color`, optional `meta`, `title`, `text`); `docsButton` (the label of the governance docs button; its link is `@governanceDocs`) |
+| `governance` | Heading and intro; `cards` (`icon`, `color`, optional `meta`, `title`, `text`, optional `bullets`) |
 | `model` | "Why this model": heading and `items` |
 | `membership` | A short section pointing to the Members page, where the membership options now are: `label`, `heading`, `lead` and `buttons`. Old links to `/foundation.html#membership` are sent on to `/members.html#membership`. |
 
@@ -477,7 +477,7 @@ Ask the organisation for their dark-background ("reversed" or "white") logo. Whe
 
 ### Membership options
 
-The prices and benefits are in `content/members.md` → `membership`: `groups` holds the options, each group with a `label` (e.g. "Standard tiers · Linux Foundation model") and `tiers` (`name`, `meta` for the price line, `text`). `feeSchedule` holds the 6-band General fee table (`columns`, `rows`, `footnotes`); `generalBenefits` holds the 2-column General perks block; `foundingWindow` holds the 3-card Founding Member Window strip. `docs` is the governance docs box (with optional `note` below `text`); `joinButton`, `contactButton`, and optional `contactNote` set the CTAs.
+The prices and benefits are in `content/members.md` → `membership`: `groups` holds the options, each group with a `label` (e.g. "Standard tiers · Linux Foundation model") and `tiers` (`name`, `meta` for the price line, `text`). `feeSchedule` holds the 6-band General fee table (`columns`, `rows`, `footnotes`); `generalBenefits` holds the 2-column General perks block; `foundingWindow` holds the 3-card Founding Member Window strip. Optional `docs` renders a callout card (`title`, `text`, optional `note`, `url`, `button`); `joinButton`, `contactButton`, and optional `contactNote` set the CTAs.
 
 **Example: add a membership option.** Copy a tier under the right group and edit it:
 
