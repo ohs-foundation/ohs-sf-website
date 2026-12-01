@@ -80,6 +80,7 @@ test('members.md membership section preserves approved tiers, 6-band schedule, g
 
   assert.ok(content.includes('joinButton: Join now'), 'Expected joinButton: Join now');
   assert.ok(content.includes('contactButton: Get in touch'), 'Expected contactButton: Get in touch');
+  assert.ok(content.includes('optionsButton: View options'), 'Expected optionsButton: View options');
 
   const retiredSnippets = [
     'name: Gold',
@@ -95,6 +96,8 @@ test('members.md membership section preserves approved tiers, 6-band schedule, g
     assert.ok(!content.includes(snippet), `Unexpected stale snippet "${snippet}" in content/members.md`);
   }
   assert.ok(!content.includes('generalBenefits:'), 'Expected generalBenefits section to be removed from content/members.md');
+  assert.ok(!content.includes('foundingWindow:'), 'Expected foundingWindow boxes to be removed from content/members.md');
+  assert.ok(!content.includes('bi-annual in-person Governing Board meetings'), 'Expected bi-annual board meetings line to be dropped');
 });
 
 test('foundation.md governance section reflects 4-part structure and approved Charter scope', () => {
@@ -229,6 +232,9 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
 
     assert.ok(!html.includes('General member benefits'), 'Did not expect removed General member benefits heading in members.html');
     assert.ok(!html.includes('benefits-block'), 'Did not expect removed benefits-block in members.html');
+    assert.ok(!html.includes('founding-grid'), 'Did not expect removed founding-grid boxes in members.html');
+    assert.ok(!html.includes('founding-card'), 'Did not expect removed founding-card boxes in members.html');
+    assert.ok(!html.includes('bi-annual in-person Governing Board meetings'), 'Did not expect bi-annual board meetings line in members.html');
     assert.strictEqual(
       (html.match(/class="?tier-bullets"?/g) || []).length,
       5,
@@ -236,10 +242,9 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
     );
 
     const sectionOrder = [
-      /class="?founding-block\b/,
-      /class="?membership-cta\b/,
       /class="?gov-docs-callout\b/,
-      /class="?tier-list"?/,
+      /class="?membership-cta\b/,
+      /id="?membership-options"?/,
       /id="?fee-schedule"?/,
     ];
     let lastIdx = -1;
@@ -252,6 +257,7 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
     assert.match(html, /href="?\/decks\/membership-deck\/"?[^>]*>View Deck\b/);
     assert.match(html, /href="?https:\/\/enrollment\.lfx\.linuxfoundation\.org\/\?project=open-health-stack-foundation"?[^>]*>Join now\b/);
     assert.match(html, /href="?mailto:membership@ohs\.foundation"?[^>]*>Get in touch<\/a>/);
+    assert.match(html, /href="?#membership-options"?[^>]*>View options\b/);
   } finally {
     fs.rmSync(outDir, { recursive: true, force: true });
   }

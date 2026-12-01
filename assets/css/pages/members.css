@@ -28,9 +28,14 @@
   scroll-margin-top: 70px;
 }
 
+.membership .section-head {
+  max-width: 780px;
+}
+
 .tier-list {
-  margin: 56px auto 0;
+  margin: 52px auto 0;
   max-width: 1080px;
+  scroll-margin-top: 88px;
 }
 
 .tier-grouplabel {
@@ -167,7 +172,7 @@
 }
 
 .gov-docs-callout {
-  margin: 28px auto 0;
+  margin: 36px auto 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -207,12 +212,6 @@
   margin-top: 8px;
   font-size: 0.85rem;
   color: var(--accent);
-}
-
-/* Subsection header shared by founding window and fee schedule */
-.founding-block {
-  max-width: 1080px;
-  margin: 38px auto 0;
 }
 
 .fee-schedule {
@@ -318,47 +317,26 @@
   line-height: 1.5;
 }
 
-/* Founding member window (3-column) */
-.founding-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 0;
-}
-
-.subsection-head + .founding-grid {
-  margin-top: 22px;
-}
-
-.founding-card {
-  padding: 22px 24px;
-}
-
-.founding-card .num {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--accent);
-}
-
-.founding-card h4 {
-  font-size: 1.04rem;
-  margin-top: 10px;
-}
-
-.founding-card p {
-  margin-top: 8px;
-  font-size: 0.91rem;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-
 .membership-cta {
-  margin-top: 28px;
+  margin-top: 24px;
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 14px 20px;
+}
+
+.membership-options-link {
+  font-size: 0.96rem;
+  padding-block: 6px;
+}
+
+.membership-options-link:hover {
+  gap: 0.45em;
+}
+
+.membership-options-link:hover .arrow-down {
+  transform: translateY(2px);
 }
 
 .membership-cta-note {
@@ -397,8 +375,7 @@
 }
 
 @media (max-width: 860px) {
-  .tier-grid,
-  .founding-grid {
+  .tier-grid {
     grid-template-columns: 1fr;
   }
 }

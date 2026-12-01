@@ -49,8 +49,10 @@ membership:
   heading: Join the founding cohort.
   lead: >-
     Founding member onboarding is open ahead of our official launch at the World Health Assembly
-    in May 2027 (WHA '27), with bi-annual in-person Governing Board meetings at WHA and GDHF.
-    Contributing code is always free.
+    in May 2027 (WHA '27). Founding members receive early recognition across ohs.foundation, launch
+    press, and our WHA '27 convening — and help shape Foundation policies, the 2027 operating
+    budget, inaugural governance seats, and initial Working Group priorities. Contributing code is
+    always free.
   # The membership options as described on this page (prices and benefits).
   # (The logos above are grouped separately, by the tiers in data/members.yaml.)
   groups:
@@ -133,14 +135,6 @@ membership:
       - >-
         **Always open:** Contributing code, Project TSC participation, and open Working Group
         participation remain 100% free for everyone.
-  foundingWindow:
-    items:
-      - title: Founding-member recognition
-        text: Early brand recognition on ohs.foundation, in launch press, and at the WHA '27 launch convening.
-      - title: Direct say in 2027 priorities
-        text: Help shape Foundation policies, the 2027 operating budget, and initial Working Group plans.
-      - title: Inaugural governance seats
-        text: Take the first seats on the Governing Board, TAC, External Advisory Council, and Working Groups.
   docs:
     title: Membership Value Proposition Deck
     text: >-
@@ -152,6 +146,7 @@ membership:
   # membership address — both set in hugo.yaml (params.links / params.contact).
   joinButton: Join now
   contactButton: Get in touch
+  optionsButton: View options
   contactNote: >-
     Questions on tier fit, Working Groups, or the Foundation Charter and participation agreement?
     Email [membership@ohs.foundation](mailto:membership@ohs.foundation).

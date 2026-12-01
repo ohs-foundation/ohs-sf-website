@@ -65,33 +65,6 @@
         <h2 class="section-title" style="margin-top:16px">{{ .heading }}</h2>
         <p class="lead">{{ .lead | markdownify }}</p>
       </div>
-      <!-- FOUNDING MEMBER WINDOW & PRIMARY CTAS -->
-      {{- with .foundingWindow }}
-      <div class="founding-block reveal">
-        {{- if or .label .heading .lead }}
-        <div class="subsection-head">
-          {{- with .label }}<span class="eyebrow bare">{{ . }}</span>{{- end }}
-          {{- with .heading }}<h3>{{ . }}</h3>{{- end }}
-          {{- with .lead }}<p class="lead-sm">{{ . | markdownify }}</p>{{- end }}
-        </div>
-        {{- end }}
-        <div class="founding-grid">
-          {{- range $i, $item := .items }}
-          <div class="founding-card card">
-            <div class="num">{{ printf "%02d" (add $i 1) }}</div>
-            <h4>{{ $item.title }}</h4>
-            <p>{{ $item.text | markdownify }}</p>
-          </div>
-          {{- end }}
-        </div>
-      </div>
-      {{- end }}
-
-      <div class="membership-cta reveal">
-        <a href="{{ site.Params.links.lfxEnrollment }}" target="_blank" rel="noopener" class="btn btn-primary">{{ .joinButton }} {{ partial "icon.html" "arrow-ext-16" }}</a>
-        <a href="mailto:{{ site.Params.contact.membership }}" class="btn btn-ghost">{{ .contactButton }}</a>
-      </div>
-
       {{- with .docs }}
       {{- $docs := . }}
       <div class="gov-docs-callout reveal">
@@ -109,8 +82,16 @@
       </div>
       {{- end }}
 
+      <div class="membership-cta reveal">
+        <a href="{{ site.Params.links.lfxEnrollment }}" target="_blank" rel="noopener" class="btn btn-primary">{{ .joinButton }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        <a href="mailto:{{ site.Params.contact.membership }}" class="btn btn-ghost">{{ .contactButton }}</a>
+        {{- with .optionsButton }}
+        <a href="#membership-options" class="textlink membership-options-link">{{ . }} {{ partial "icon.html" "arrow-down-16" }}</a>
+        {{- end }}
+      </div>
+
       <!-- MEMBERSHIP TIERS -->
-      <div class="tier-list">
+      <div id="membership-options" class="tier-list">
         {{- range .groups }}
         <p class="tier-grouplabel reveal">{{ .label }}</p>
         <div class="tier-grid{{ with .columns }} cols-{{ . }}{{ end }}">
