@@ -133,10 +133,23 @@ test('static public membership deck is un-PIN-gated and cleaned', () => {
   const deckPath = path.join(ROOT, 'static/decks/membership-deck/index.html');
   assert.ok(fs.existsSync(deckPath), 'Expected static/decks/membership-deck/index.html to exist');
   const deckHtml = fs.readFileSync(deckPath, 'utf8');
-  for (const required of ['Membership Value Proposition', 'With Advisory Support', 'btn-public-print']) {
+  for (const required of [
+    'Membership Value Proposition',
+    'With Advisory Support',
+    'btn-public-print',
+    'lf_member_benefits_091624a.pdf',
+    'enrollment.lfx.linuxfoundation.org/?project=open-health-stack-foundation',
+  ]) {
     assert.ok(deckHtml.includes(required), `Expected "${required}" in public membership deck`);
   }
-  for (const forbidden of ['ohs-decks.netlify.app', 'pin-gate', 'OHS_DECK', 'noindex, nofollow', '[Finalizing two premier members]']) {
+  for (const forbidden of [
+    'ohs-decks.netlify.app',
+    'pin-gate',
+    'OHS_DECK',
+    'noindex, nofollow',
+    '[Finalizing two premier members]',
+    'open-health-stack-foundation.pdf',
+  ]) {
     assert.ok(!deckHtml.includes(forbidden), `Did not expect "${forbidden}" in public membership deck`);
   }
 });
