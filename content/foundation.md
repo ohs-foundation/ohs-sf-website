@@ -13,7 +13,7 @@ hero:
   label: The next chapter
   heading: An independent, community-owned software foundation.
   lead: >-
-    We're transitioning the current Open Health Stack from a Google-led project into an umbrella
+    We've transitioned the current Open Health Stack from a Google-led project into an umbrella
     project at the Linux Foundation — creating a neutral home built to support the global health
     ecosystem it serves.
 
@@ -92,7 +92,7 @@ governance:
       text: Advises the Board on country, sovereign, and global health priorities.
       bullets:
         - "**Open access:** $0 fee barrier; no Foundation membership required."
-        - "**Participants:** Multilateral agencies (World Bank Group, UNICEF), Ministries of Health, NGOs, and standards bodies."
+        - "**Participants:** Multilateral agencies, Ministries of Health, NGOs, and standards bodies."
         - "**Focus:** Grounds foundation roadmaps in national and ecosystem needs."
 
 model:
