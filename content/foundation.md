@@ -41,8 +41,9 @@ charter:
         effective, Verifiable AI (with WHO and partners).
     - title: Capacity building, advocacy & ecosystem support
       text: >-
-        Promoting person-centered digital transformation and building capacity through events,
-        workshops and bootcamps.
+        Promoting person-centered digital transformation and growing local developer capacity
+        through workshops, bootcamps, practitioner certifications, and shared deployment playbooks
+        and blueprints.
     - title: Standards collaboration
       text: >-
         Partnering with standards development organizations and other software foundations to
@@ -55,23 +56,44 @@ charter:
 
 governance:
   label: Governance
-  heading: Balanced voices, transparent decisions.
-  lead: Multiple pathways ensure inclusivity, balance and strategic focus for the global health ecosystem.
+  heading: Four-part governance. Balanced voices.
+  lead: Clear roles across fiduciary, technical, project, and advisory bodies.
   cards:
-    - icon: users
-      color: core
-      title: External Advisory Council
-      text: >-
-        Voices from multilaterals, NGOs and Ministries of Health keep the foundation focused on core
-        global health goals.
     - icon: balance
       color: ai
-      title: Balanced board
-      text: >-
-        A capped board size balances voices and recognizes strategic grants on par with membership
-        fees — with the WHO as an invited observer and strategic partner.
-  # The link is the governance docs URL in hugo.yaml (params.links.governanceDocs).
-  docsButton: View Governance Docs
+      meta: Fiduciary stewardship · up to 16 seats
+      title: Governing Board
+      text: Approves the charter, policies, and annual budget.
+      bullets:
+        - "**Up to 14 voting seats:** Premier & Qualified Grantors (max 8), Google, General (up to 2), Associate networks (up to 2), and the TAC Chair."
+        - "**Non-voting observers:** WHO and an elected Implementer seat."
+        - "**Associate seats:** Board-invited (3-year cap); officers and directors eligible."
+    - icon: layers
+      color: core
+      meta: Cross-pillar technical vision
+      title: Technical Advisory Council (TAC)
+      text: Aligns architecture across all three pillars and advises on budget priorities.
+      bullets:
+        - "**Voting members:** 1 seat per Project TSC, Premier Member, and Qualified Grantor."
+        - "**Broader input:** WHO participation and General Member observer access."
+        - "**Board link:** Elects the TAC Chair to a voting Governing Board seat."
+    - icon: code
+      color: toolkit
+      meta: Maintainer-led · 100% free
+      title: Project TSCs & Open Working Groups
+      text: Drives day-to-day code, releases, and shared community work.
+      bullets:
+        - "**Project TSCs:** Maintainers own code, security, roadmaps, and releases — free and open to all."
+        - "**Open Working Groups:** AI Evals, Capacity Building, and Blueprints & Playbooks — open to all."
+        - "**WG leadership:** Chaired and co-chaired by Premier, Qualified Grantor, and General members."
+    - icon: users
+      meta: Global health & country input · $0 barrier
+      title: External Advisory Council (EAC)
+      text: Advises the Board on country, sovereign, and global health priorities.
+      bullets:
+        - "**Open access:** $0 fee barrier; no Foundation membership required."
+        - "**Participants:** Multilateral agencies (World Bank Group, UNICEF), Ministries of Health, NGOs, and standards bodies."
+        - "**Focus:** Grounds foundation roadmaps in national and ecosystem needs."
 
 model:
   label: Why this model
