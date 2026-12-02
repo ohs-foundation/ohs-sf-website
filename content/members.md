@@ -139,7 +139,7 @@ membership:
     title: Membership Value Proposition Deck
     text: >-
       Explore our 13-slide overview covering strategic pillars, governance structure, tier
-      benefits, and the sliding-scale fee schedule — with built-in PDF export.
+      benefits, and the sliding-scale fee schedule.
     url: /decks/membership-deck/
     button: View Deck
   # "Join now" goes to the LFX enrollment link and "Get in touch" emails the
