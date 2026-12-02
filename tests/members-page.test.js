@@ -88,6 +88,19 @@ test('member list keeps the agreed placements', () => {
   assert.ok(!members.some((m) => /\bOna\b/i.test(m.name)), 'Ona must not be listed (Recode Labs replaces it)');
   assert.ok(byName['Recode Labs'], 'Recode Labs should be listed');
   assert.strictEqual(byName.Microsoft?.tier, 'supporters', 'Microsoft belongs under supporting organisations');
+  for (const name of [
+    'Asia Pacific College',
+    'Ateneo de Zamboanga University',
+    'DHIT',
+    'HISP',
+    'Open Healthcare Network Foundation',
+    'RECAINSA',
+    'SREDH Consortium',
+    'Universidad de Zamboanga',
+    'Western Mindanao State University',
+  ]) {
+    assert.strictEqual(byName[name]?.tier, 'general_associate', `${name} belongs under General & associate members`);
+  }
 });
 
 test('demo members use the same tiers as the live list', () => {

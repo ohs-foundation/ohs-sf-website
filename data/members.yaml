@@ -90,6 +90,46 @@ members:
     url: https://www.jhu.edu
     logo: johns-hopkins-university.svg
     logoDark: dark/johns-hopkins-university.svg
+  - name: Asia Pacific College
+    tier: general_associate
+    url: https://www.apc.edu.ph
+    logo: asia-pacific-college.png
+  - name: Ateneo de Zamboanga University
+    tier: general_associate
+    url: https://www.adzu.edu.ph
+    logo: ateneo-de-zamboanga-university.png
+  - name: DHIT
+    tier: general_associate
+    url: https://www.dhitglobal.org
+    logo: dhit.png
+    logoDark: dark/dhit.png   # official
+  - name: HISP
+    tier: general_associate
+    url: https://www.hisp.org
+    logo: hisp.svg
+    logoDark: dark/hisp.svg
+  - name: Open Healthcare Network Foundation
+    tier: general_associate
+    url: https://ohc.network
+    logo: open-healthcare-network-foundation.svg
+    logoDark: dark/open-healthcare-network-foundation.svg   # official
+  - name: RECAINSA
+    tier: general_associate
+    url: https://recainsa.org
+    logo: recainsa.png
+    logoDark: dark/recainsa.png
+  - name: SREDH Consortium
+    tier: general_associate
+    url: https://www.sredhconsortium.org
+    logo: sredh-consortium.png
+  - name: Universidad de Zamboanga
+    tier: general_associate
+    url: https://www.uz.edu.ph
+    logo: universidad-de-zamboanga.png
+  - name: Western Mindanao State University
+    tier: general_associate
+    url: https://www.wmsu.edu.ph
+    logo: western-mindanao-state-university.png
 
   # Supporting organisations
   - name: AeHIN
