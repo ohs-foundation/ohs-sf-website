@@ -17,7 +17,7 @@ pillars:
   home:
     heading: FHIR Foundations
     body: >-
-      Multiplatform FHIR libraries and SDKs for offline-first apps, access control, and analytics.
+      Kotlin Multiplatform (KMP) FHIR libraries and SDKs for offline-first apps, access control, and analytics.
     bullets:
     - kotlin-fhir & kotlin-fhirpath core libraries
     - KMP & Android FHIR SDKs, Gateway, Analytics
@@ -160,7 +160,7 @@ pillars:
 - id: ai
   num: '03'
   name: AI Commons
-  status: Launching
+  status: Active
   home:
     heading: AI Commons
     body: >-
@@ -183,8 +183,8 @@ pillars:
       description: >-
         Supporting "verifiable AI" efforts with the WHO and ecosystem partners to ensure safe development
         and adoption of health AI.
-      status: Forming
-      statusStyle: incubating
+      status: Active
+      statusStyle: active
       tech: Partnership
       link: /foundation.html#mission
       linkLabel: Read the charter
@@ -194,10 +194,10 @@ pillars:
       description: >-
         Open tooling and shared datasets to measure the safety, quality and effectiveness of AI applied
         to global health workflows.
-      status: Incubating
-      statusStyle: incubating
+      status: Active
+      statusStyle: active
       tech: Model-agnostic
-      link: /community.html#involved
+      link: /community.html#get-involved
       linkLabel: Get involved
     - name: Health MCPs
       kind: MCP
