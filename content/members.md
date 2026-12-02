@@ -34,7 +34,7 @@ bands:
     label: Supporting organisations
     heading: Supporting the mission.
     lead: >-
-      Ecosystem organisations supporting the adoption and mission of Open Health Stack. They are not
+      Ecosystem organisations supporting the adoption and mission of Open Health Stack. Not official
       Foundation members.
     tiers: [supporters]
     columns: 6
@@ -49,8 +49,7 @@ membership:
   heading: Join the founding cohort.
   lead: >-
     Founding member onboarding is open ahead of our official launch at the World Health Assembly
-    in May 2027 (WHA '27). Founding members receive early recognition across ohs.foundation, launch
-    press, and our WHA '27 convening. 
+    in May 2027 (WHA '27). 
   # The membership options as described on this page (prices and benefits).
   # (The logos above are grouped separately, by the tiers in data/members.yaml.)
   groups:
