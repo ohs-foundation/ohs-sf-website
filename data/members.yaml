@@ -72,9 +72,14 @@ members:
     logo: intellisoft-consulting.png
     logoDark: dark/intellisoft-consulting.png
   - name: Nawi
-    tier: supporters
+    tier: general_associate
     url: https://nawi.ke
-    logo: nawi.svg  
+    logo: nawi.svg 
+  - name: Recode Labs
+    tier: general_associate
+    url: https://www.recodelabs.org
+    logo: recode-labs.svg               
+    logoDark: dark/recode-labs.svg
   - name: Clinton Health Access Initiative
     tier: general_associate
     url: https://www.clintonhealthaccess.org
@@ -146,11 +151,6 @@ members:
     url: https://www.path.org
     logo: path.svg
     logoDark: dark/path.svg   # official
-  - name: Recode Labs
-    tier: supporters
-    url: https://www.recodelabs.org
-    logo: recode-labs.svg               
-    logoDark: dark/recode-labs.svg
   - name: SUMMIT Institute for Development
     tier: supporters
     url: https://www.sid-indonesia.org
