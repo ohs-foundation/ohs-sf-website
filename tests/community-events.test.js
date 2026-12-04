@@ -78,6 +78,40 @@ test('physical LOCATION marks an in-person event; meet links are cleaned', () =>
   assert.strictEqual(byTitle.Online.joinUrl, 'https://meet.google.com/abc-defg-hij');
 });
 
+test('plain-text virtual LOCATION is not a venue; online calls are working groups', () => {
+  const out = run(ics(
+    ['UID:v1', 'SUMMARY:Linked', 'DTSTART:20261203T090000Z', 'LOCATION:Online', 'DESCRIPTION:Join https://meet.google.com/abc-defg-hij'],
+    ['UID:v2', 'SUMMARY:Unlinked', 'DTSTART:20261203T090000Z', 'LOCATION:Online'],
+    ['UID:v3', 'SUMMARY:Named', 'DTSTART:20261203T090000Z', 'LOCATION:Google Meet', 'DESCRIPTION:Join https://meet.google.com/abc-defg-hij'],
+    ['UID:v4', 'SUMMARY:Open Health Stack Community Call', 'DTSTART:20261203T090000Z', 'LOCATION:Online']
+  ), '2026-10-07T00:00:00Z');
+  const byTitle = Object.fromEntries(out.map((e) => [e.title, e]));
+  assert.strictEqual(byTitle.Linked.category, 'working-group');
+  assert.strictEqual(byTitle.Linked.isOnline, true);
+  assert.strictEqual(byTitle.Linked.joinUrl, 'https://meet.google.com/abc-defg-hij');
+  assert.strictEqual(byTitle.Unlinked.category, 'working-group');
+  assert.strictEqual(byTitle.Unlinked.isOnline, false);
+  assert.strictEqual(byTitle.Unlinked.location, null);
+  assert.strictEqual(byTitle.Named.category, 'working-group');
+  assert.strictEqual(byTitle.Named.joinUrl, 'https://meet.google.com/abc-defg-hij');
+  assert.strictEqual(byTitle['Open Health Stack Community Call'].category, 'community');
+});
+
+test('hybrid event (address + join link) stays in-person and keeps its location', () => {
+  const out = run(ics(['UID:h1', 'SUMMARY:Forum', 'DTSTART:20261203T090000Z', 'LOCATION:Bangkok\\, Thailand', 'DESCRIPTION:Join https://meet.google.com/abc-defg-hij']), '2026-10-07T00:00:00Z');
+  assert.strictEqual(out[0].category, 'in-person');
+  assert.strictEqual(out[0].isOnline, true);
+  assert.strictEqual(out[0].location, 'Bangkok, Thailand');
+  assert.strictEqual(out[0].joinUrl, 'https://meet.google.com/abc-defg-hij');
+});
+
+test('locationLooksPhysical ignores virtual placeholders, case and whitespace', () => {
+  ['Online', 'virtual', ' REMOTE ', 'TBD', 'tba', 'Google Meet', 'Zoom', 'Teams', 'Microsoft Teams', 'Discord'].forEach((l) => {
+    assert.strictEqual(ev.locationLooksPhysical(l), false, l);
+  });
+  assert.strictEqual(ev.locationLooksPhysical('Bangkok, Thailand'), true);
+});
+
 test('monthly BYSETPOS (Outlook-style "2nd Thursday")', () => {
   const out = run(ics(['UID:s1', 'SUMMARY:Call', 'DTSTART:20260108T150000Z', 'RRULE:FREQ=MONTHLY;BYDAY=TH;BYSETPOS=2']), '2026-10-01T00:00:00Z');
   assert.strictEqual(out[0].start, '2026-10-08T15:00:00.000Z');

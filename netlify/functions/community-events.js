@@ -264,6 +264,9 @@ function exdates(props) {
 
 const VIDEO_DOMAIN = /(meet\.google\.com|zoom\.us|teams\.microsoft\.com|webex\.com|discord\.gg|discord\.com)/i;
 
+// Plain-text LOCATION values that say "not a venue" rather than name one.
+const VIRTUAL_PLACEHOLDER = /^(online|virtual|remote|tbd|tba|google meet|zoom|(microsoft )?teams|discord)$/i;
+
 // Meeting links (particularly Discord ones) are often wrapped in a Google
 // Calendar click-tracking redirect — e.g. https://www.google.com/url?q=
 // https://discord.gg/xyz&sa=D&... — so search for the bare known-domain
@@ -303,12 +306,14 @@ function resolveJoinUrl(location, description) {
 
 // Absence of a recognized online link is NOT evidence of an in-person event
 // (e.g. Discord-based calls have no LOCATION at all) — only a LOCATION that
-// itself doesn't look like a link/video domain counts as a physical venue.
+// itself doesn't look like a link/video domain/placeholder counts as a
+// physical venue.
 function locationLooksPhysical(location) {
   if (!location) return false;
   const l = location.trim();
   if (/^https?:\/\//i.test(l)) return false;
   if (VIDEO_DOMAIN.test(l)) return false;
+  if (VIRTUAL_PLACEHOLDER.test(l)) return false;
   return true;
 }
 
@@ -374,7 +379,7 @@ function buildEvent(props, now, overridden) {
     start: start.toISOString(),
     end: new Date(start.getTime() + durationMs).toISOString(),
     recurring,
-    location: isOnline ? null : location,
+    location: locationLooksPhysical(location) ? location : null, // kept for hybrid events
     joinUrl,
     isOnline,
     dialInUrl: dialInMatch ? dialInMatch[0] : null
@@ -414,4 +419,4 @@ exports.handler = async () => {
 };
 
 // Exposed for tests (tests/community-events.test.js).
-exports._internal = { extractVEvents, unfold, buildEvent, overriddenOccurrences, zonedTimeToUtc };
+exports._internal = { extractVEvents, unfold, buildEvent, overriddenOccurrences, zonedTimeToUtc, locationLooksPhysical };
