@@ -54,16 +54,11 @@ With open FHIR data foundations maturing, the practical question for health AI i
 
 ![AI Commons for Global Health AI Evals Workstream graphic recording from GDHF 2026](ai-evals-graphic-recording.png "Graphic recording from the AI Evals table at GDHF 2026: 'Safety is an ecosystem job.'")
 
-Key takeaways from the working group:
-
-- **Context before metrics:** Map regulators, data readiness, population biases, and clinician needs before setting accuracy targets.
-- **Stage gates with feedback loops:** Pair go/no-go checkpoints with silent shadow-mode trials before clinical use, and feed field findings back upstream.
-- **Post-deployment monitoring is the biggest blind spot:** Ongoing safety checks rarely have a clear owner or budget once a pilot launches.
-- **Shared tools over principles:** Priority asks were a clinical triage benchmark library, vendor disclosure templates, and worked evaluation examples.
+We are currently compiling the workshop feedback into the next version of the framework. If you are interested in shaping this work, join our fortnightly AI Evals Working Group calls via the [Community page](/community.html#working-groups).
 
 ![Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at GDHF 2026](ai-evals-workshop-table.jpg "Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at the December 3 AI Commons co-design workshop, with worksheets and the lifecycle confidence heat map.")
 
-Explore and contribute to the workshop worksheets, lifecycle companion, and early v2 framework at [ohs-foundation/ai-evals-wg](https://github.com/ohs-foundation/ai-evals-wg/tree/main/research/gdhf-2026).
+You can also explore the open workshop worksheets and lifecycle companion at [ohs-foundation/ai-evals-wg](https://github.com/ohs-foundation/ai-evals-wg/tree/main/research/gdhf-2026).
 
 ## Get involved ahead of WHA 2027 {kicker="Call to action"}
 
