@@ -16,6 +16,8 @@ draft: false
 
 That practical turn is why we have established the [Open Health Stack Software Foundation (OHS-SF)](/foundation.html) at the Linux Foundation: to give the ecosystem a neutral, community-run home for open building blocks that are ready for scale, so every country and implementer does not have to build the same plumbing from scratch.
 
+It was a full on 5 days and the work of the OHS Software Foundation showed up across it all. Here are a few highlights!
+
 ## 1. Pre-GDHF workshop: Convergence Bangkok {kicker="Highlight 01 · Pre-GDHF"}
 
 Ahead of GDHF, Thailand's Ministry of Public Health and the World Health Organization (WHO) hosted **Convergence Bangkok**, a two-day workshop on Digital Public Infrastructure for Health (DPI-H). Country delegations worked in parallel policy and engineering tracks around one shared scenario: **trusted immunization records that follow a child across clinics and borders.**
@@ -24,41 +26,35 @@ Ahead of GDHF, Thailand's Ministry of Public Health and the World Health Organiz
 - **Hands-on engineering track:** Developers built the clinical journey end to end using HL7 FHIR R4, WHO SMART Guidelines, structured data capture, offline sync and on-device resources, role-based access control through FHIR Info Gateway, FHIR analytics, and verified vaccine certificates (SMART Trust / WHO GDHCN).
 - **Live joint demonstration:** Teams connected their apps into a multi-step journey and demonstrated it live with the policy track, feeding directly into the High-Level Government Leaders Dialogue and the draft Bangkok Statement on Trusted Digital Health and AI Cooperation.
 
+This brought together a couple of months driving the technical track, preparing new codelabs on the Heropa platform for the training and developing the end-to-end journeys and demos that were ready to ship as OHS Player configs! Great validation of the work. See the video below.
+
+{{< youtube QSXzyn1CkFc >}}
+
 ![Policy and technical teams working together at Convergence Bangkok ahead of GDHF 2026](convergence-bangkok.jpg "Two days of parallel policy and hands-on engineering sessions at Convergence Bangkok.")
 
 ## 2. Showcasing the FHIR work across GDHF {kicker="Highlight 02 · FHIR in action"}
 
-Across main-stage panels, booth conversations, and a packed 8:30 AM Friday breakout session ("Introducing the Open Health Stack Software Foundation"), the focus stayed practical: showing working open-source FHIR tooling that countries and implementers can deploy today.
+Across main-stage panels, booth conversations, and a packed 8:30 AM Friday breakout session ("Introducing the Open Health Stack Software Foundation"), the focus stayed practical: showing working open-source FHIR tooling that countries and implementers can deploy today. 
 
 ![Attendees filling the Friday morning OHS Software Foundation breakout at GDHF 2026](ohs-sf-session.jpg "Full room for the Introducing the Open Health Stack Software Foundation breakout at GDHF 2026.")
 
-### FHIR Foundations
-
-[FHIR Foundations](https://docs.ohs.foundation/fhir-foundations/) provides Kotlin Multiplatform (KMP) libraries, SDKs, an access gateway, and analytics pipes for offline-first health apps across Android, iOS, desktop, and web. The demo below walks through structured FHIR forms, live FHIRPath validation, on-device care plans, offline sync, and FHIR Info Gateway access control:
+We showcased progress across the pillars in particular the Kotlin Multiplatform Libraries that enable offline-first health apps across Android, iOS, desktop, and web. 
 
 {{< youtube AYLg-5KNPvs >}}
 
-In both hallway and main-stage discussions, our recent OHS Labs benchmark, [*The "FHIR Tax" Is Shrinking*](/blog/fhir-standards-tax.html), also drew strong interest: combining OHS libraries and open Agent Skills with AI coding agents significantly cuts the cost and boilerplate of building working offline FHIR apps.
+In both hallway and main-stage discussions, our recent OHS Labs experiment, [*The "FHIR Tax" Is Shrinking*](/blog/fhir-standards-tax.html), also drew strong interest: combining OHS libraries and open Agent Skills with AI coding agents significantly cuts the cost and boilerplate of building working offline FHIR apps.
 
 ![Fred Hersch presenting OHS Labs, AI Commons Evals, and Convergence Bangkok on the GDHF 2026 main stage](gdhf-main-stage.jpg "Presenting OHS Labs, the AI Evals Working Group, and Convergence Bangkok on the GDHF 2026 main stage.")
 
-### OHS Player
-
-[OHS Player](https://docs.ohs.foundation/ohs-player/) packages those KMP libraries into a reference runtime configured through standard FHIR Implementation Guides (`Questionnaire`, `FHIRPath`, `PlanDefinition`, `ViewDefinition`) instead of custom per-program app code. Swap the Implementation Guide to run a new clinical workflow behind FHIR Info Gateway, with FHIR Data Pipes exporting records for reporting:
-
-{{< youtube QSXzyn1CkFc >}}
-
 ## 3. AI Evals Working Group sessions with AI Commons for Global Health {kicker="Highlight 03 · AI Commons"}
 
-With open FHIR data foundations maturing, the practical question for health AI is how ministries and clinics verify safety before and after deployment. Alongside Dr. Shubs Upadhyay's main-stage talk ("AI evals across the lifecycle"), OHS-SF co-hosted the **AI Evals Working Group** table with [AI Commons for Global Health](https://aicommonsforglobalhealth.org/), bringing clinicians, builders, researchers, and funders together around four lifecycle stages: defining "good", model selection, pre-deployment testing, and post-deployment monitoring.
+With open FHIR data foundations maturing, the practical question for health AI is how ministries and clinics verify safety before and after deployment. Alongside Dr. Shubs Upadhyay's main-stage appearance with the [AI Commons for Global Health](https://aicommonsforglobalhealth.org/) ("AI evals across the lifecycle"), we led the **AI Evals Working Group** table, bringing clinicians, builders, researchers, and funders together around the lifecycle approach, learning where the community is at across these phases and what we can do to make it easier across people, processes, and tools.
 
 ![AI Commons for Global Health AI Evals Workstream graphic recording from GDHF 2026](ai-evals-graphic-recording.png "Graphic recording from the AI Evals table at GDHF 2026: 'Safety is an ecosystem job.'")
 
 We are currently compiling the workshop feedback into the next version of the framework. If you are interested in shaping this work, join our fortnightly AI Evals Working Group calls via the [Community page](/community.html#working-groups).
 
 ![Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at GDHF 2026](ai-evals-workshop-table.jpg "Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at the December 3 AI Commons co-design workshop, with worksheets and the lifecycle confidence heat map.")
-
-You can also explore the open workshop worksheets and lifecycle companion at [ohs-foundation/ai-evals-wg](https://github.com/ohs-foundation/ai-evals-wg/tree/main/research/gdhf-2026).
 
 ## Get involved ahead of WHA 2027 {kicker="Call to action"}
 
