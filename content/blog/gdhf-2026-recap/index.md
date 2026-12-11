@@ -1,5 +1,5 @@
 ---
-title: "Six years to GDHF Bangkok: digital health is on FHIR and ready to build"
+title: "GDHF Bangkok '26: digital health is on FHIR and ready for scale"
 date: 2026-12-10
 author: "Fred Hersch"
 category: "Events"
@@ -12,7 +12,7 @@ shortTitle: "GDHF 2026 Bangkok notes"
 readMore: "Read the recap"
 draft: false
 ---
-**I have been going to the Global Digital Health Forum for six years, and GDHF 2026 in Bangkok felt different from earlier conferences.** Over the years the talk about open standards like [HL7 FHIR](https://fhir.org/) has slowly been building. In Bangkok, it felt like the ecosystem was totally FHIR'd up! Interoperability was front and center and often framed as a key enabler of AI opportunities (we agree). The conversation was more about how we help countries and implementing partners get to scale.
+**We have been going to the Global Digital Health Forum for six years, and GDHF 2026 in Bangkok felt different from earlier conferences.** Over the years the talk about open standards like [HL7 FHIR](https://fhir.org/) has been building. In Bangkok, it felt like the ecosystem was totally FHIR'd up! Interoperability was front and center, framed as a key enabler of AI opportunities (we agree) and the conversation was about how we now help countries and implementing partners scale.
 
 That practical turn is why we have established the [Open Health Stack Software Foundation (OHS-SF)](/foundation.html) at the Linux Foundation: to give the ecosystem a neutral, community-run home for open building blocks that are ready for scale, so every country and implementer does not have to build the same plumbing from scratch.
 
@@ -20,15 +20,13 @@ It was a full on 5 days and the work of the OHS Software Foundation showed up ac
 
 ## 1. Pre-GDHF workshop: Convergence Bangkok {kicker="Highlight 01 · Pre-GDHF"}
 
-Ahead of GDHF, Thailand's Ministry of Public Health and the World Health Organization (WHO) hosted **Convergence Bangkok**, a two-day workshop on Digital Public Infrastructure for Health (DPI-H). Country delegations worked in parallel policy and engineering tracks around one shared scenario: **trusted immunization records that follow a child across clinics and borders.**
+Ahead of GDHF, Thailand's Ministry of Public Health and the World Health Organization (WHO) hosted **Convergence Bangkok**, a two-day workshop on Digital Public Infrastructure for Health (DPI-H). Country delegations worked in parallel policy and engineering tracks around one shared scenario: **trusted immunization records that follow a child across clinics and borders.** Check out the [interactive journeys](https://worldhealthorganization.github.io/smart-trust-demo/) we worked through together from policy and technical tracks.
 
-- **Policy track:** Country leads worked through national architecture, governance, financing, and decision rights.
-- **Hands-on engineering track:** Developers built the clinical journey end to end using HL7 FHIR R4, WHO SMART Guidelines, structured data capture, offline sync and on-device resources, role-based access control through FHIR Info Gateway, FHIR analytics, and verified vaccine certificates (SMART Trust / WHO GDHCN).
+- **Policy track:** Country leads worked through national architecture, governance, financing, and decision rights required to enable cross-border sharing via interoperable systems.
+- **Technical track:** Developers built the clinical journey end to end using HL7 FHIR R4, WHO SMART Guidelines, structured data capture, offline sync and on-device resources, role-based access control through FHIR Info Gateway, FHIR analytics, and verified vaccine certificates (SMART Trust / WHO GDHCN).
 - **Live joint demonstration:** Teams connected their apps into a multi-step journey and demonstrated it live with the policy track, feeding directly into the High-Level Government Leaders Dialogue and the draft Bangkok Statement on Trusted Digital Health and AI Cooperation.
 
-This brought together a couple of months driving the technical track, preparing new codelabs on the Heropa platform for the training and developing the end-to-end journeys and demos that were ready to ship as OHS Player configs! Great validation of the work. See the video below.
-
-{{< youtube QSXzyn1CkFc >}}
+This workshop brought together a couple of months for the OHS SF team members helping to drive the technical track, preparing new codelabs on the [Heropa platform](https://www.heropa.com/) for the training and developing the end-to-end journeys and demos that were ready to ship as OHS Player configs! Great validation of the work. 
 
 ![Policy and technical teams working together at Convergence Bangkok ahead of GDHF 2026](convergence-bangkok.jpg "Two days of parallel policy and hands-on engineering sessions at Convergence Bangkok.")
 
@@ -38,9 +36,12 @@ Across main-stage panels, booth conversations, and a packed 8:30 AM Friday break
 
 ![Attendees filling the Friday morning OHS Software Foundation breakout at GDHF 2026](ohs-sf-session.jpg "Full room for the Introducing the Open Health Stack Software Foundation breakout at GDHF 2026.")
 
-We showcased progress across the pillars in particular the Kotlin Multiplatform Libraries that enable offline-first health apps across Android, iOS, desktop, and web. 
+We showcased progress across the pillars in particular the Kotlin Multiplatform Libraries that enable offline-first health apps across Android, iOS, desktop, and web and the OHS Player reference toolkit that puts the best of the OHS Libraries together and adds some extendable capabilities into a config driven toolkit allowing implementers to dramatically cut the time to the field.
 
-{{< youtube AYLg-5KNPvs >}}
+{{< video-row >}}
+{{< youtube-card id="AYLg-5KNPvs" title="FHIR Foundations Demo (GDHF 2026)" caption="FHIR Foundations Demo (1:26)" >}}
+{{< youtube-card id="QSXzyn1CkFc" title="OHS Player Demo (GDHF 2026)" caption="OHS Player Demo (2:08)" >}}
+{{< /video-row >}}
 
 In both hallway and main-stage discussions, our recent OHS Labs experiment, [*The "FHIR Tax" Is Shrinking*](/blog/fhir-standards-tax.html), also drew strong interest: combining OHS libraries and open Agent Skills with AI coding agents significantly cuts the cost and boilerplate of building working offline FHIR apps.
 

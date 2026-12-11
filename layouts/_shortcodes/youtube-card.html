@@ -1,0 +1,16 @@
+{{- /* Labeled YouTube embed card for use inside {{< video-row >}} or standalone. */ -}}
+{{- $id := .Get "id" | default (.Get 0) -}}
+{{- $title := .Get "title" | default "YouTube video" -}}
+{{- $caption := .Get "caption" -}}
+<figure class="article-figure article-video-card">
+  <div class="video-frame">
+    <iframe
+      src="https://www.youtube.com/embed/{{ $id }}"
+      title="{{ $title }}"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+  </div>
+  {{- with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
