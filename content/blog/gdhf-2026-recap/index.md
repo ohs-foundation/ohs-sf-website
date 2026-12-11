@@ -51,11 +51,9 @@ In both hallway and main-stage discussions, our recent OHS Labs experiment, [*Th
 
 With open FHIR data foundations maturing, the practical question for health AI is how ministries and clinics verify safety before and after deployment. Alongside Dr. Shubs Upadhyay's main-stage appearance with the [AI Commons for Global Health](https://aicommonsforglobalhealth.org/) ("AI evals across the lifecycle"), we led the **AI Evals Working Group** table, bringing clinicians, builders, researchers, and funders together around the lifecycle approach, learning where the community is at across these phases and what we can do to make it easier across people, processes, and tools.
 
-![AI Commons for Global Health AI Evals Workstream graphic recording from GDHF 2026](ai-evals-graphic-recording.png "Graphic recording from the AI Evals table at GDHF 2026: 'Safety is an ecosystem job.'")
+![Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at GDHF 2026](ai-evals-workshop-table.jpg "Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at the December 3 AI Commons co-design workshop, with worksheets and the lifecycle confidence heat map.")
 
 We are currently compiling the workshop feedback into the next version of the framework. If you are interested in shaping this work, join our fortnightly AI Evals Working Group calls via the [Community page](/community.html#working-groups).
-
-![Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at GDHF 2026](ai-evals-workshop-table.jpg "Dr. Shubs Upadhyay facilitating the AI Evals Working Group table at the December 3 AI Commons co-design workshop, with worksheets and the lifecycle confidence heat map.")
 
 ## Get involved ahead of WHA 2027 {kicker="Call to action"}
 
