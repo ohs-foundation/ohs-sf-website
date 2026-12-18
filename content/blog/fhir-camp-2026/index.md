@@ -28,7 +28,7 @@ The first is the FHIR-native view, with FHIR serving as the data store with clin
 
 The second is FHIR as an interoperability layer. Here the EMR stays as it is, and FHIR is how data moves between systems. This is the prevalent view of participants I met from the US, several of whom were highly skeptical that any new approach could dislodge existing EMR systems.
 
-OHS sits firmly in the first camp. Our approach has always been that the FHIR store is the system of record and you build on top of it. Seeing that same mentality in European national programs was reassuring. It also sharpened my sense of the opportunity for the markets that OHS was intended to serve - health systems with far less legacy infrastructure to work around where a FHIR native system makes sense.
+OHS by design supports both world views. Whilst the FHIR SDK sits firmly in the first camp (enabling FHIR native on-device mobile apps), the back-end components are designed to work with any valid FHIR API (whether a FHIR server or a legacy system with a FHIR Facade). Coming from the Global Digital Health ecosystem, our approach has been that the FHIR store is the system of record and you build on top of it. Seeing that same mentality in European national programs was reassuring. It also sharpened my sense of the opportunity for the markets that OHS was intended to serve - health systems with far less legacy infrastructure to work around where a FHIR native system makes sense.
 
 ## Analytics represents the other key use case {kicker="Takeaway 02 · Analytics"}
 
