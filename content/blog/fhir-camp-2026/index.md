@@ -1,6 +1,6 @@
 ---
 title: "Reflections from FHIR Camp 2026"
-date: 2026-12-14
+date: 2026-12-18
 author: matt-berg
 category: "Events"
 badge: "FHIR Camp 2026"
